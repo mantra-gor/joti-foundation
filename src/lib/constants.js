@@ -38,6 +38,7 @@ export const CONTACT_DETAILS = [
     icon: "mapPin",
     label: "Location",
     value: [
+      "1801, Omaxe India Trade Tower, New Chandigarh, Punjab 140901",
       "Gurgaon, Haryana, India - 122102",
       "Muktsar, Punjab, India - 152032",
     ],
