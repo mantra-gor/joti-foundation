@@ -65,12 +65,9 @@ export default function Hero() {
                   <span className="text-white accent">Every Second Saves Lives.</span>
                 </>
               ) : (
-                <>
-                  Rooted in Service:{" "}
-                  <span className="text-white accent">
-                    Building Healthier, Resilient Communities.
-                  </span>
-                </>
+                <span className="text-white accent">
+                  Building Healthier, Informed and Self-Reliant Communities
+                </span>
               )}
             </motion.h1>
           </AnimatePresence>

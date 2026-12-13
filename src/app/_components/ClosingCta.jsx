@@ -26,12 +26,14 @@ export default function ClosingCta() {
 
             <div className="relative z-10 flex flex-col items-center gap-6">
               <h2 className="max-w-2xl font-display text-headline-lg-mobile text-on-background md:text-headline-lg">
-                Ready to make a difference?
+                {isEmergency
+                  ? "Help Communities Prepare, Respond and Recover"
+                  : "Help Build Healthier and Stronger Communities"}
               </h2>
               <p className="max-w-xl font-sans text-body-lg text-on-surface-variant">
                 {isEmergency
-                  ? "Your contribution fuels rapid disaster relief, mobile water purification units, and life-saving rescue across India's flood zones."
-                  : "Your contribution supports school vision screenings, youth sports ecosystems, women's economic independence, and clean water across Punjab."}
+                  ? "Your support helps us reach disaster-affected communities quickly and equips them to build resilience and lead their own recovery."
+                  : "Your contribution supports children access eye care, young people build confidence through sport, women strengthen their livelihoods and families access safe drinking water."}
               </p>
               <div className="flex flex-wrap items-center justify-center gap-4">
                 <Button

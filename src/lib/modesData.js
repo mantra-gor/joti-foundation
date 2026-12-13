@@ -1,7 +1,7 @@
 /**
  * Master Data Module for Joti Foundation Two Operational Modes:
  * 1. "national" -> Emergency Response Across India
- * 2. "punjab"   -> Community Impact in Punjab
+ * 2. "punjab"   -> Community Impact in Punjab and Haryana
  *
  * Source: raw-data-of-two-modes.md
  */
@@ -94,9 +94,9 @@ export const MODES_DATA = {
     // Our Purpose Section
     purpose: {
       eyebrow: "Our Purpose",
-      heading: "Resilience Built from Within",
+      heading: "Resilience Begins with Communities",
       description:
-        "Joti Foundation operates on the front lines of climate change and disaster impact in India. We don't just send help; we build the capacity for communities to save themselves through youth-led first responders, rapid mobile water purification, and dignified recovery.",
+        "Joti Foundation advances locally led disaster risk reduction and climate resilience across India. We work alongside communities to strengthen preparedness, take anticipatory action and manage growing climate risks. We train and equip youth as first responders, deliver emergency relief while minimising environmental footprint, and support disaster-affected families to rebuild their homes and restore livelihoods with dignity.",
       image: "/images/g7.JPG",
       imageAlt: "A volunteer greeting a mother and child during a relief visit",
       visionEyebrow: "By 2036",
@@ -113,17 +113,17 @@ export const MODES_DATA = {
 
     // Operational Excellence / 4 Pillars on Home
     operationalExcellence: {
-      eyebrow: "Disaster Management Cycle",
-      heading: "Operational Excellence in Humanitarian Relief",
+      eyebrow: "Our Approach: Disaster Risk Management",
+      heading: "From Early Action to Lasting Recovery",
       description:
-        "Combining tactical rapid deployment with environmental responsibility and deep community trust across India's most vulnerable disaster zones.",
+        "We prioritise households facing the greatest risks and barriers to assistance. As needs change, we adapt our support to help communities restore essential services and reduce their exposure to future hazards.",
       items: [
         {
           tag: "01 — Assam Flood Response 2026",
           tone: "terracotta",
-          title: "Community-Centred Recovery in Sivasagar",
+          title: "Reached Hardest-to-Reach Villages",
           description:
-            "Over 100,000 litres of safe drinking water and essential food, shelter, and hygiene supplies delivered to 2,450 families across 11 villages. Responsible relief with PHED water testing and plastic recycling.",
+            "Supported more than 2,450 families with shelter materials, kitchen essentials and hygiene supplies, and provided hygiene supplies to one school. Delivered more than 100,000 litres of safe drinking water across 11 villages through mobile purification units, with quality verified by Assam’s PHED. Collected more than one tonne of discarded plastic bottles for recycling.",
           image: "/images/assam-flood-2026/assam-flood-community-meeting.jpg",
           alt: "Community meeting during Assam flood response in Sivasagar",
           objectPosition: "object-top",
@@ -131,31 +131,32 @@ export const MODES_DATA = {
         {
           tag: "02 — Bihar Flood Response 2026",
           tone: "amber",
-          title: "Anticipatory Action & Relief in Munger & Khagaria",
+          title: "From Anticipatory Action to Emergency Relief",
           description:
-            "Pre-flood early warnings, safer evacuations, and document protection, followed by relief reaching 500 affected families and 8 villages with mobile water purification.",
+            "Following flash floods in Nepal, we helped communities in Bihar act on warnings, with safe evacuation and safeguarding essentials. Post-flood, we provided shelter and hygiene supplies to 500 families and distributed water to eight villages using a mobile purification unit.",
           image: "/images/bihar_floods/bihar-flood-boat-supply-mission.jpg",
           alt: "Boat mission supplying flood-affected villages in Bihar",
         },
         {
-          tag: "03 — Punjab Floods Relief",
+          tag: "03 — Punjab Floods Response 2023 & 2025",
           tone: "forest",
-          title: "Continuous Rescue Across 20 Border Villages",
+          title:
+            "Restored Humanitarian Access to Flood-Isolated Indo-Pak Border Villages",
           description:
-            "25+ days continuous rescue operations, motor rafts reaching isolated households, 4,500+ relief kits distributed, and 1,000+ vulnerable elderly and livestock evacuated.",
+            "In 2023, we deployed motorised rafts in Fazilka to support evacuations and deliver medical aid, food and essential supplies to isolated communities.\nIn 2025, we sustained rescue operations for more than 25 days and relief supplies to over 4,500 families. We assisted the reopening of 20 schools, the restoration of farmland for cultivation and the construction of 75 transitional shelters.",
           image: "/images/g25.JPG",
           alt: "A line of Joti Foundation responders wading through deep floodwater carrying relief sacks on their heads",
           objectPosition: "object-top",
         },
         {
-          tag: "04 — Mobile Instawater Purification",
+          tag: "04 — Anticipatory Action for Cold Waves in Punjab 2026",
           tone: "terracotta",
-          title: "Safe Water Without Plastic Waste",
+          title: "Acted Before Extreme Cold Puts Families at Risk",
           description:
-            "Mobile community water-purification units deployed during emergencies to eliminate waterborne disease risk while preventing thousands of single-use plastic bottles from polluting disaster zones.",
-          image:
-            "/images/water_related/safe-drinking-water-purification-unit.jpg",
-          alt: "Mobile Instawater community water-purification unit installed in the field",
+            "We strengthened early warning dissemination across 12 border villages and provided home insulation kits to 10 at-risk households. Parametric insurance could complement these measures by providing financial support when temperatures meet a predefined threshold.",
+          image: "/images/g12.JPG",
+          alt: "Joti Foundation responders coordinating early warning and community support with border village residents in Punjab",
+          objectPosition: "object-top",
         },
       ],
     },
@@ -175,7 +176,11 @@ export const MODES_DATA = {
         { value: "100,000+ L", label: "Safe Drinking Water Supplied" },
         { value: "2,450", label: "Families Supported in Assam" },
         { value: "500", label: "Families Supported in Bihar" },
-        { value: "8", label: "Villages Served by Mobile Water (Bihar)" },
+        {
+          value: "2,456",
+          label:
+            "People reached with Anticipatory Action for Cold Waves in Punjab",
+        },
         { value: "25,000+", label: "People Reached in Punjab Floods" },
         { value: "25+", label: "Days Continuous Rescue Operations" },
       ],
@@ -332,7 +337,7 @@ export const MODES_DATA = {
 
   punjab: {
     id: "punjab",
-    modeName: "Community Impact in Punjab",
+    modeName: "Community Impact in Punjab and Haryana",
     shortName: "Community Impact",
     subtitle:
       "Children's Eye Health, Youth Leadership, Women's Livelihoods & Water Security",
@@ -349,9 +354,10 @@ export const MODES_DATA = {
 
     // Hero Section
     hero: {
-      eyebrow: "Community Impact in Punjab",
-      headlineLead: "Rooted in Service: ",
-      headlineAccent: "Building Healthier, Stronger & Resilient Communities.",
+      eyebrow: "Community Impact in Punjab and Haryana",
+      headlineLead: "",
+      headlineAccent:
+        "Building Healthier, Informed and Self-Reliant Communities",
       images: [
         {
           src: "/images/eyes/roshan-punjab-students-spectacles-distribution.jpg",
@@ -392,24 +398,24 @@ export const MODES_DATA = {
         "Joti Foundation’s story began long before it had a name, with two generations of a family quietly serving the communities around them. Women, children and youth are at the heart of our work, shaping priorities and helping lead change within their communities. Through education, eye health, youth development, livelihoods, safe water and women’s empowerment, we work to expand opportunities and strengthen self-reliance.",
       image: "/images/women/rural-women-portrait-1.jpg",
       imageAlt: "Portrait of rural woman leader in Punjab",
-      visionEyebrow: "Tradition of Service",
+      visionEyebrow: "A Legacy of Service",
       visionTitle: "Our Belief",
       visionText:
-        "Every girl deserves an education, every local artisan access to fair markets, every farmer the knowledge to prosper, and every young person the opportunity to choose a hopeful path. Lasting change grows from standing alongside communities, recognising their strengths and supporting their aspirations.",
+        "Every girl deserves an education, every family deserves safe drinking water, quality health and sustainable livelihoods, and every young person deserves the freedom to shape their own future. Lasting change takes root when communities lead it. We work alongside them.",
       visionChips: ["Education for All", "Fair Markets", "Youth Pathways"],
-      missionEyebrow: "Grassroots Focus",
+      missionEyebrow: "Community-centric",
       missionTitle: "Our Commitment",
       missionText:
-        "Deliver school-based vision care with the Government of Punjab, build sports ecosystems across 60 villages, foster rural women's entrepreneurship, protect menstrual dignity, and deploy clean drinking water infrastructure.",
+        "Work alongside communities, guided by their priorities, until every family in the states we serve has access to quality health, education and livelihoods, wherever they live and whatever their circumstances.",
       missionChips: ["Roshan Punjab", "Mera Pind Meri Khed", "Safe Water"],
     },
 
     // Operational Excellence / 4 Pillars on Home
     operationalExcellence: {
-      eyebrow: "Grassroots Community Impact",
-      heading: "Four Pillars of Community Transformation",
+      eyebrow: "Community-Led Development",
+      heading: "Four Priorities for Stronger Communities",
       description:
-        "Deeply rooted initiatives delivering measurable improvements in child vision, youth leadership, women's financial independence, and safe water security.",
+        "Guided by local priorities, we work alongside communities to improve access to eye care for children, create opportunities for young people to lead, strengthen women’s financial independence and expand access to safe drinking water.",
       items: [
         {
           tag: "01 — Children’s Eye Health",
@@ -443,11 +449,11 @@ export const MODES_DATA = {
           objectPosition: "object-center",
         },
         {
-          tag: "04 — Safe Drinking Water & Hygiene",
+          tag: "04 — Safe Drinking Water",
           tone: "terracotta",
-          title: "Water Security & Dignity for Every Woman",
+          title: "Understanding Risks, Delivering Solutions",
           description:
-            "Deployed 6 community water-purification units (~Rs. 40 lakh) in Punjab. Paired with community menstrual health awareness and free reusable products in Sri Muktsar Sahib.",
+            "Installed 6 community water purification units (~Rs. 40 lakh), also conducted a detailed study of drinking water risks in Punjab under the guidance of Dr. Gopal Krishna.\nWe shifted our approach from distributing bottled water to establishing mobile water purification units in emergencies.",
           image:
             "/images/water_related/safe-drinking-water-purification-unit.jpg",
           alt: "Community water purification unit installed in Punjab",
@@ -457,7 +463,7 @@ export const MODES_DATA = {
 
     // Measurable Change Section
     measurableChange: {
-      eyebrow: "Community Impact in Punjab",
+      eyebrow: "Community Impact in Punjab and Haryana",
       heading: "Measurable Impact: Transforming Lives in Punjab",
       description:
         "Our community initiatives bring lasting change directly to schools, village playgrounds, women-led enterprises, and water sources across Punjab.",
@@ -469,10 +475,19 @@ export const MODES_DATA = {
       stats: [
         { value: "353,349", label: "Children Screened for Vision" },
         { value: "30,723", label: "Corrective Spectacles Distributed" },
-        { value: "22,121", label: "First-Time Spectacle Wearers Enabled" },
+        {
+          value: "10,000",
+          label:
+            "Women and girls reached through menstrual health and hygiene support",
+        },
         { value: "10,000+", label: "Youth Reached Across 60 Villages" },
-        { value: "6 Units", label: "Water Purification Systems (₹40 Lakh)" },
+        { value: "30,000", label: "People consuming safe drinking water." },
         { value: "6,407", label: "Drivers & Community Members Screened" },
+        {
+          value: "2",
+          label:
+            "Women’s groups receive ongoing support to build skills and access markets.",
+        },
       ],
     },
 

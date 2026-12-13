@@ -89,28 +89,34 @@ export default function MeasurableChange() {
         <Reveal delay={0.15}>
           <dl className="grid grid-cols-2 gap-px overflow-hidden rounded border border-on-secondary/20 bg-on-secondary/20">
             <AnimatePresence initial={false}>
-              {mc.stats.map(({ value, label }, index) => (
-                <motion.div
-                  key={region + "-" + label}
-                  className="flex flex-col-reverse gap-2 bg-secondary p-6"
-                  initial={{ opacity: 0, y: 8 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -8 }}
-                  transition={{
-                    duration: 0.25,
-                    ease: [0.22, 1, 0.36, 1],
-                    delay: index * 0.04,
-                  }}
-                  whileHover={{ backgroundColor: "rgba(255,255,255,0.08)" }}
-                >
-                  <dt className="font-sans text-body-md text-on-secondary/70">
-                    {label}
-                  </dt>
-                  <dd className="font-display text-headline-md text-on-secondary">
-                    {value}
-                  </dd>
-                </motion.div>
-              ))}
+              {mc.stats.map(({ value, label }, index) => {
+                const spanFull =
+                  mc.stats.length % 2 === 1 && index === mc.stats.length - 1;
+                return (
+                  <motion.div
+                    key={region + "-" + label}
+                    className={`flex flex-col-reverse gap-2 bg-secondary p-6 ${
+                      spanFull ? "col-span-2" : ""
+                    }`}
+                    initial={{ opacity: 0, y: 8 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -8 }}
+                    transition={{
+                      duration: 0.25,
+                      ease: [0.22, 1, 0.36, 1],
+                      delay: index * 0.04,
+                    }}
+                    whileHover={{ backgroundColor: "rgba(255,255,255,0.08)" }}
+                  >
+                    <dt className="font-sans text-body-md text-on-secondary/70">
+                      {label}
+                    </dt>
+                    <dd className="font-display text-headline-md text-on-secondary">
+                      {value}
+                    </dd>
+                  </motion.div>
+                );
+              })}
             </AnimatePresence>
           </dl>
         </Reveal>

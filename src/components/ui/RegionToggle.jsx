@@ -14,7 +14,7 @@ const OPTIONS = [
     value: "punjab",
     label: "Community Impact",
     shortLabel: "Community",
-    title: "Community Impact in Punjab",
+    title: "Community Impact in Punjab and Haryana",
   },
 ];
 

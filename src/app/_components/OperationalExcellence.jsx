@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import Container from "@/components/ui/Container";
@@ -18,8 +19,42 @@ const fadeSlide = {
 
 export default function OperationalExcellence() {
   const { region } = useRegion();
+  const [hoveredTag, setHoveredTag] = useState(null);
+  const [suppressedTag, setSuppressedTag] = useState(null);
+  const [tappedTag, setTappedTag] = useState(null);
+  const [keyboardFocusTag, setKeyboardFocusTag] = useState(null);
   const currentMode = MODES_DATA[region] || MODES_DATA.national;
   const { eyebrow, heading, description, items } = currentMode.operationalExcellence;
+
+  const handleMouseEnter = (tag) => {
+    setHoveredTag(tag);
+    setSuppressedTag(null);
+  };
+
+  const handleMouseLeave = (tag) => {
+    setHoveredTag((prev) => (prev === tag ? null : prev));
+    setSuppressedTag((prev) => (prev === tag ? null : prev));
+  };
+
+  const handleCardClick = (tag) => {
+    if (typeof window !== "undefined" && window.matchMedia("(hover: none)").matches) {
+      setTappedTag((prev) => (prev === tag ? null : tag));
+      return;
+    }
+
+    setKeyboardFocusTag(null);
+    setSuppressedTag((prev) => (prev === tag ? null : tag));
+  };
+
+  const handleFocus = (e, tag) => {
+    if (e.currentTarget.matches(":focus-visible")) {
+      setKeyboardFocusTag(tag);
+    }
+  };
+
+  const handleBlur = (tag) => {
+    setKeyboardFocusTag((prev) => (prev === tag ? null : prev));
+  };
 
   return (
     <section className="py-section-mobile lg:py-section-desktop">
@@ -53,49 +88,93 @@ export default function OperationalExcellence() {
         </Reveal>
 
         <div className="grid gap-6 md:grid-cols-2">
-          {items.map(({ tag, tone, title, description: itemDesc, image, alt, objectPosition }, index) => (
-            <Reveal key={title} delay={index * 0.1}>
-              <motion.div
-                className="group relative flex h-[340px] flex-col justify-end overflow-hidden rounded bg-inverse-surface p-8"
-                initial="rest"
-                whileHover="hover"
-                animate="rest"
-              >
-                <motion.div
-                  className="absolute inset-0"
-                  variants={{ rest: { scale: 1 }, hover: { scale: 1.08 } }}
-                  transition={{ type: "spring", stiffness: 300, damping: 30 }}
+          {items.map(({ tag, tone, title, description: itemDesc, image, alt, objectPosition }, index) => {
+            const isActive =
+              hoveredTag === tag ||
+              tappedTag === tag ||
+              keyboardFocusTag === tag;
+            const isDescriptionShown = isActive && suppressedTag !== tag;
+            return (
+              <Reveal key={region + "-" + tag} delay={index * 0.1}>
+                <motion.article
+                  tabIndex={0}
+                  onMouseEnter={() => handleMouseEnter(tag)}
+                  onMouseLeave={() => handleMouseLeave(tag)}
+                  onClick={() => handleCardClick(tag)}
+                  onFocus={(e) => handleFocus(e, tag)}
+                  onBlur={() => handleBlur(tag)}
+                  className="group relative flex min-h-[380px] cursor-pointer flex-col justify-end overflow-hidden rounded bg-inverse-surface p-6 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary lg:h-[420px] lg:p-8"
                 >
-                  <Image
-                    src={image}
-                    alt={alt}
-                    fill
-                    sizes="(min-width: 768px) 50vw, 100vw"
-                    className={`object-cover grayscale transition-all duration-700 ease-out group-hover:grayscale-0 ${objectPosition ?? "object-center"}`}
+                  <motion.div
+                    className="absolute inset-0"
+                    initial={false}
+                    animate={{ scale: isActive ? 1.08 : 1 }}
+                    transition={{ type: "spring", stiffness: 300, damping: 30 }}
+                  >
+                    <Image
+                      src={image}
+                      alt={alt}
+                      fill
+                      sizes="(min-width: 768px) 50vw, 100vw"
+                      className={`object-cover transition-all duration-700 ease-out ${
+                        isActive ? "grayscale-0" : "grayscale"
+                      } ${objectPosition ?? "object-center"}`}
+                    />
+                  </motion.div>
+
+                  {/* Light bottom scrim at rest so the photo stays clear */}
+                  <div
+                    className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"
+                    aria-hidden="true"
                   />
-                </motion.div>
-                <div
-                  className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent"
-                  aria-hidden="true"
-                />
-                <motion.div
-                  className="relative flex flex-col gap-3"
-                  variants={{ rest: { y: 0 }, hover: { y: -6 } }}
-                  transition={{ type: "spring", stiffness: 350, damping: 28 }}
-                >
-                  <Chip tone={tone} shape="rectangle" className="w-fit">
-                    {tag}
-                  </Chip>
-                  <h3 className="font-display text-headline-md text-inverse-on-surface">
-                    {title}
-                  </h3>
-                  <p className="font-sans text-body-md text-surface-variant">
-                    {itemDesc}
-                  </p>
-                </motion.div>
-              </motion.div>
-            </Reveal>
-          ))}
+
+                  {/* Darker scrim faded in when description is visible to keep expanded text legible */}
+                  <motion.div
+                    className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/80 to-black/40"
+                    initial={false}
+                    animate={{ opacity: isDescriptionShown ? 1 : 0 }}
+                    transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+                    aria-hidden="true"
+                  />
+
+                  <motion.div
+                    className="relative flex flex-col gap-3"
+                    initial={false}
+                    animate={{ y: isDescriptionShown ? -4 : 0 }}
+                    transition={{ type: "spring", stiffness: 350, damping: 28 }}
+                  >
+                    <Chip tone={tone} shape="rectangle" className="w-fit">
+                      {tag}
+                    </Chip>
+                    <h3 className="font-display text-2xl leading-tight font-semibold tracking-tight text-inverse-on-surface lg:text-headline-md">
+                      {title}
+                    </h3>
+                    <motion.div
+                      className="overflow-hidden"
+                      initial={false}
+                      animate={
+                        isDescriptionShown
+                          ? { height: "auto", opacity: 1 }
+                          : { height: 0, opacity: 0 }
+                      }
+                      transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
+                    >
+                      <div className="flex flex-col gap-2 pt-1">
+                        {itemDesc.split("\n").map((paragraph, pIdx) => (
+                          <p
+                            key={pIdx}
+                            className="font-sans text-sm leading-relaxed text-surface-variant lg:text-body-md"
+                          >
+                            {paragraph}
+                          </p>
+                        ))}
+                      </div>
+                    </motion.div>
+                  </motion.div>
+                </motion.article>
+              </Reveal>
+            );
+          })}
         </div>
       </Container>
     </section>
