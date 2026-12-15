@@ -181,7 +181,9 @@ function PersonaCard({ persona, onSelect, selectedId }) {
           />
           <span
             className="font-mono text-[11px] font-semibold tracking-[0.14em] uppercase text-white"
-            style={{ textShadow: "0 1px 4px rgba(0,0,0,0.9), 0 0 12px rgba(0,0,0,0.6)" }}
+            style={{
+              textShadow: "0 1px 4px rgba(0,0,0,0.9), 0 0 12px rgba(0,0,0,0.6)",
+            }}
           >
             {persona.eyebrow}
           </span>
@@ -190,7 +192,9 @@ function PersonaCard({ persona, onSelect, selectedId }) {
         {/* Headline */}
         <h2
           className="font-display text-[20px] leading-[26px] md:text-[28px] md:leading-[34px] font-bold text-white tracking-[-0.02em]"
-          style={{ textShadow: "0 2px 8px rgba(0,0,0,0.95), 0 1px 3px rgba(0,0,0,0.8)" }}
+          style={{
+            textShadow: "0 2px 8px rgba(0,0,0,0.95), 0 1px 3px rgba(0,0,0,0.8)",
+          }}
         >
           {persona.headline}
         </h2>
@@ -198,7 +202,9 @@ function PersonaCard({ persona, onSelect, selectedId }) {
         {/* Description — visible with 2-line clamp on mobile, full on desktop */}
         <p
           className="font-sans text-[12px] leading-[18px] md:text-[14px] md:leading-[22px] text-white/85 font-normal line-clamp-2 md:line-clamp-none"
-          style={{ textShadow: "0 1px 6px rgba(0,0,0,0.9), 0 0 20px rgba(0,0,0,0.7)" }}
+          style={{
+            textShadow: "0 1px 6px rgba(0,0,0,0.9), 0 0 20px rgba(0,0,0,0.7)",
+          }}
         >
           {persona.description}
         </p>
@@ -218,7 +224,11 @@ function PersonaCard({ persona, onSelect, selectedId }) {
             >
               <motion.span
                 animate={{ opacity: [1, 0.4, 1] }}
-                transition={{ repeat: Infinity, duration: 1, ease: "easeInOut" }}
+                transition={{
+                  repeat: Infinity,
+                  duration: 1,
+                  ease: "easeInOut",
+                }}
               >
                 Entering…
               </motion.span>
@@ -376,7 +386,10 @@ export default function PersonaSelector() {
           onClick={(e) => e.stopPropagation()}
         >
           {/* Mobile drag-handle visual cue */}
-          <div className="flex justify-center pt-3 pb-0 md:hidden" aria-hidden="true">
+          <div
+            className="flex justify-center pt-3 pb-0 md:hidden"
+            aria-hidden="true"
+          >
             <div className="h-[3px] w-10 rounded-full bg-white/20" />
           </div>
 
@@ -392,20 +405,7 @@ export default function PersonaSelector() {
             </div>
 
             <h1 className="font-display text-[22px] leading-[28px] md:text-[34px] md:leading-[42px] font-bold text-white tracking-[-0.02em]">
-              What would you like to{" "}
-              <span
-                className="relative inline-block"
-                style={{
-                  WebkitTextStroke: "0px",
-                  background:
-                    "linear-gradient(135deg, #d0e9d4 0%, #b4cdb8 50%, #819986 100%)",
-                  WebkitBackgroundClip: "text",
-                  WebkitTextFillColor: "transparent",
-                  backgroundClip: "text",
-                }}
-              >
-                see?
-              </span>
+              Explore Our Work. Discover Our Impact.{" "}
             </h1>
             <p className="mt-1.5 md:mt-2 font-sans text-[13px] md:text-[15px] leading-[19px] md:leading-[22px] text-white/60">
               Select an initiative to explore our ongoing work and impact.
@@ -427,12 +427,12 @@ export default function PersonaSelector() {
           {/* Footer note */}
           <div className="px-6 py-4 md:px-10 md:py-5 text-center md:shrink-0">
             <p className="font-mono text-[10px] tracking-[0.08em] uppercase text-white/35">
-              You can switch between initiatives at any time
+              Saving lives and empowering communities to thrive.
             </p>
           </div>
         </motion.div>
       </motion.div>
     </AnimatePresence>,
-    document.body
+    document.body,
   );
 }

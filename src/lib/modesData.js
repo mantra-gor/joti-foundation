@@ -19,10 +19,10 @@ export const MODES_DATA = {
     // Active Banner at top of page
     activeBar: {
       eyebrow: "ACTIVE OPERATION",
-      title: "ASSAM & BIHAR FLOOD RELIEF 2026",
+      title: "Together, We Can Save Lives",
       description:
-        "Providing over 100,000 litres of safe water, food supplies, and shelter kits across flood-affected districts.",
-      donateLabel: "Support Flood Relief",
+        "Support Our Emergency Responses and Development Initiatives",
+      donateLabel: "Donate Now",
       donateHref: RAZORPAY_DONATE_URL,
     },
 
